@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Summer Calc Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Summer&nbsp;Planner <span class="brand-sub">Calc&nbsp;AB</span></div>
+    <nav class="nav" id="nav">
+      <button class="nav-btn active" data-view="pacing">Calc Pacing</button>
+      <button class="nav-btn" data-view="planner">Weekly Planner</button>
+      <button class="nav-btn" data-view="dashboard">Dashboard</button>
+    </nav>
+    <button class="settings-btn" id="openSettings" title="Settings" aria-label="Settings">⚙</button>
+  </header>
+
+  <main id="app">
+    <section id="view-pacing" class="view"></section>
+    <section id="view-planner" class="view hidden"></section>
+    <section id="view-dashboard" class="view hidden"></section>
+  </main>
+
+  <!-- Settings modal -->
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Settings</h2>
+        <button class="icon-btn" id="closeSettings" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>First Monday (Week 1 start)</span>
+          <input type="date" id="firstMonday" />
+        </label>
+        <p class="hint" id="dowHint"></p>
+
+        <div class="field-group">
+          <span class="field-label">Backup</span>
+          <div class="btn-row">
+            <button class="btn" id="exportBtn">Export JSON</button>
+            <button class="btn" id="importBtn">Import JSON</button>
+            <input type="file" id="importFile" accept="application/json" hidden />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Danger zone</span>
+          <button class="btn btn-danger" id="resetBtn">Reset all data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
